@@ -1,0 +1,25 @@
+model_list:
+  - model_name: primary-llm
+    litellm_params:
+      model: groq/openai/gpt-oss-120b
+      api_key: os.environ/GROQ_API_KEY
+      reasoning_effort: low
+
+  - model_name: fallback-llm
+    litellm_params:
+      model: openai/gpt-4o-mini
+      api_key: os.environ/OPENAI_API_KEY
+
+  - model_name: local-llm
+    litellm_params:
+      model: ollama/llama3
+      api_base: http://host.docker.internal:11434
+
+router_settings:
+  fallbacks:
+    - primary-llm: ["local-llm"]
+  num_retries: 2
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  

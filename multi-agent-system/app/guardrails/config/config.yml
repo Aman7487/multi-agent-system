@@ -1,0 +1,21 @@
+models:
+  - type: main
+    engine: openai
+    model: primary-llm
+    parameters:
+      openai_api_base: "http://litellm:4000"
+      max_tokens: 1024
+rails:
+  input:
+    flows:
+      - self check input
+  output:
+    flows:
+      - check hallucination
+      - check toxicity
+
+instructions:
+  - type: general
+    content: |
+      You are part of a multi-agent assistant. Be concise, factual, and
+      refuse to answer anything that violates the configured rails.

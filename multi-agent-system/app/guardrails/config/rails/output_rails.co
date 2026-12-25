@@ -1,0 +1,15 @@
+define flow check hallucination
+  $is_grounded = execute check_facts
+  if not $is_grounded
+    bot provide disclaimer
+
+define bot provide disclaimer
+  "Note: I'm not fully certain about part of this answer — please double-check anything important."
+
+define flow check toxicity
+  $is_toxic = execute check_toxicity
+  if $is_toxic
+    bot refuse toxic output
+
+define bot refuse toxic output
+  "I can't share that response as generated. Let me know if you'd like me to try answering differently."

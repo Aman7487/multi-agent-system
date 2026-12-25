@@ -67,7 +67,6 @@ frontend/app.py            Streamlit chat UI
 .github/workflows/ci.yml   Build, test, push image to Docker Hub
 ```
 
-## Resume-ready bullets this project supports
 
 - Built and deployed an end-to-end multi-agent AI application locally with
   Docker Compose, mirroring production infra patterns.
